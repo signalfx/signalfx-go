@@ -10,6 +10,7 @@
   "sharedSecret": "pa$$word",
   "type": "Webhook",
   "url": "https://webhook.site/<key>",
+  "mTLSEnabled": true,
   "method": "POST",
   "payloadTemplate": "{\"incidentId\": \"{{{incidentId}}}\"}"
 }

@@ -32,4 +32,6 @@ type WebhookIntegration struct {
 	Headers         map[string]interface{} `json:"headers,omitempty"`
 	Method          string                 `json:"method,omitempty"`
 	PayloadTemplate string                 `json:"payloadTemplate,omitempty"`
+	// Indicates whether mutual TLS (mTLS) is enabled for this webhook integration.
+	MTLSEnabled     bool                   `json:"mTLSEnabled,omitempty"`
 }
