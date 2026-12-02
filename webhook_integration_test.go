@@ -18,6 +18,7 @@ func TestCreateWebhookIntegration(t *testing.T) {
 		"name": "webhoooooook",
 		"enabled": true,
 		"url": "https://webhook.site/<key>",
+		"mTLSEnabled": true,
 		"method": "POST",
 		"payloadTemplate": "{\"incidentId\": \"{{{incidentId}}}\"}"
 	}`
@@ -28,11 +29,13 @@ func TestCreateWebhookIntegration(t *testing.T) {
 		Name:            "webhoooooook",
 		Enabled:         true,
 		Url:             "https://webhook.site/<key>",
+		MTLSEnabled:     true,
 		Method:          "POST",
 		PayloadTemplate: "{\"incidentId\": \"{{{incidentId}}}\"}",
 	})
 	assert.NoError(t, err, "Unexpected error creating integration")
 	assert.Equal(t, "webhoooooook", result.Name, "Name does not match")
+	assert.True(t, result.MTLSEnabled, "mTLS enabled does not match")
 }
 
 func TestGetWebhookIntegration(t *testing.T) {
@@ -44,6 +47,7 @@ func TestGetWebhookIntegration(t *testing.T) {
 	result, err := client.GetWebhookIntegration(context.Background(), "id")
 	assert.NoError(t, err, "Unexpected error getting integration")
 	assert.Equal(t, "webhoooooook", result.Name, "Name does not match")
+	assert.True(t, result.MTLSEnabled, "mTLS enabled does not match")
 }
 
 func TestUpdateWebhookIntegration(t *testing.T) {
@@ -55,6 +59,7 @@ func TestUpdateWebhookIntegration(t *testing.T) {
 		"name": "webhoooooook",
 		"enabled": true,
 		"url": "https://webhook.site/<key>",
+		"mTLSEnabled": true,
 		"method": "POST",
 		"payloadTemplate": "{\"incidentId\": \"{{{incidentId}}}\"}"
 	}`
@@ -65,11 +70,13 @@ func TestUpdateWebhookIntegration(t *testing.T) {
 		Name:            "webhoooooook",
 		Enabled:         true,
 		Url:             "https://webhook.site/<key>",
+		MTLSEnabled:     true,
 		Method:          "POST",
 		PayloadTemplate: "{\"incidentId\": \"{{{incidentId}}}\"}",
 	})
 	assert.NoError(t, err, "Unexpected error creating integration")
 	assert.Equal(t, "webhoooooook", result.Name, "Name does not match")
+	assert.True(t, result.MTLSEnabled, "mTLS enabled does not match")
 }
 
 func TestDeleteWebhookIntegration(t *testing.T) {
